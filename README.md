@@ -1,0 +1,9 @@
+# Brutal Network — Resource Pack
+
+Server resource pack and helper plugin for **Brutal Network** (OP Factions).
+
+- `BrutalPack.zip` — the resource pack players download when joining.
+- `pack-source/` — unzipped contents (edit here, then re-zip).
+- `plugin/BrutalSkins-1.0.0.jar` — gives BrutalElements items their custom look (`plugins/BrutalSkins/skins.txt`: `item_id = brutal:model`).
+
+Custom items: **Inferno Blade** (animated lava blade) → `brutal:inferno_blade`.

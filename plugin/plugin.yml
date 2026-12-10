@@ -1,0 +1,6 @@
+name: BrutalSkins
+version: 1.0.0
+main: com.brutal.skins.BrutalSkins
+api-version: '1.21'
+depend: [BrutalElements]
+description: Gives BrutalElements items their custom resource-pack look.
