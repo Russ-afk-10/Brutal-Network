@@ -4,7 +4,7 @@ import org.bukkit.persistence.PersistentDataType; import org.bukkit.plugin.java.
 import java.io.File; import java.nio.file.*; import java.util.*;
 public class BrutalSkins extends JavaPlugin {
   private final Map<String,NamespacedKey> skins=new HashMap<>();
-  private NamespacedKey idKey;
+  private NamespacedKey idKey; private long lastDbg=0;
   @Override public void onEnable(){
     idKey=NamespacedKey.fromString("brutalelements:brutalitem");
     try{ File dir=getDataFolder(); dir.mkdirs(); Path f=dir.toPath().resolve("skins.txt");
@@ -19,9 +19,11 @@ public class BrutalSkins extends JavaPlugin {
     for(Player pl:Bukkit.getOnlinePlayers()){
       for(ItemStack it:pl.getInventory().getContents()){
         if(it==null||!it.hasItemMeta())continue;
-        ItemMeta m=it.getItemMeta(); String id=m.getPersistentDataContainer().get(idKey,PersistentDataType.STRING);
+        ItemMeta m=it.getItemMeta();
+        if(!m.getPersistentDataContainer().getKeys().isEmpty() && System.currentTimeMillis()-lastDbg>20000){ lastDbg=System.currentTimeMillis(); getLogger().info("[debug] "+pl.getName()+" "+it.getType()+" keys="+m.getPersistentDataContainer().getKeys()+" model="+m.getItemModel()); }
+        String id=null; try{ id=m.getPersistentDataContainer().get(idKey,PersistentDataType.STRING);}catch(Exception e){ getLogger().warning("id read failed: "+e); }
         if(id==null)continue; NamespacedKey want=skins.get(id); if(want==null)continue;
-        if(!want.equals(m.getItemModel())){ m.setItemModel(want); it.setItemMeta(m);} 
+        if(!want.equals(m.getItemModel())){ m.setItemModel(want); boolean ok=it.setItemMeta(m); getLogger().info("Applied skin "+want+" to "+pl.getName()+"'s "+id+" ok="+ok+" now="+(it.getItemMeta()==null?null:it.getItemMeta().getItemModel()));} 
       }
     }
   }
