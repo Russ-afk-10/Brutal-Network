@@ -15,6 +15,12 @@ public class BrutalSkins extends JavaPlugin {
     getLogger().info("Loaded "+skins.size()+" custom skin(s)");
     Bukkit.getScheduler().runTaskTimer(this,this::scan,40L,40L);
   }
+  private static org.bukkit.inventory.EquipmentSlot slotFor(String mat){
+    if(mat.endsWith("_BOOTS")) return org.bukkit.inventory.EquipmentSlot.FEET;
+    if(mat.endsWith("_LEGGINGS")) return org.bukkit.inventory.EquipmentSlot.LEGS;
+    if(mat.endsWith("_CHESTPLATE")||mat.equals("ELYTRA")) return org.bukkit.inventory.EquipmentSlot.CHEST;
+    if(mat.endsWith("_HELMET")) return org.bukkit.inventory.EquipmentSlot.HEAD;
+    return null; }
   private void scan(){
     for(Player pl:Bukkit.getOnlinePlayers()){
       for(ItemStack it:pl.getInventory().getContents()){
@@ -24,7 +30,7 @@ public class BrutalSkins extends JavaPlugin {
         String id=null; try{ id=m.getPersistentDataContainer().get(idKey,PersistentDataType.STRING); if(id==null) id=m.getPersistentDataContainer().get(idKey2,PersistentDataType.STRING);}catch(Exception e){ getLogger().warning("id read failed: "+e); }
         if(id==null)continue; NamespacedKey want=skins.get(id); if(want==null)continue;
         NamespacedKey eq=equips.get(id);
-        if(eq!=null && !equipBroken){ try{ org.bukkit.inventory.meta.components.EquippableComponent c=m.getEquippable(); if(!eq.equals(c.getModel())){ c.setModel(eq); m.setEquippable(c); it.setItemMeta(m); m=it.getItemMeta(); getLogger().info("Applied worn look "+eq+" to "+pl.getName()+"'s "+id);} }catch(Throwable t){ equipBroken=true; getLogger().warning("Worn-look not supported: "+t); } }
+        if(eq!=null && !equipBroken){ try{ org.bukkit.inventory.meta.components.EquippableComponent c=m.getEquippable(); org.bukkit.inventory.EquipmentSlot slot=slotFor(it.getType().name()); if(!eq.equals(c.getModel()) || (slot!=null && c.getSlot()!=slot)){ c.setModel(eq); if(slot!=null) c.setSlot(slot); m.setEquippable(c); it.setItemMeta(m); m=it.getItemMeta(); getLogger().info("Applied worn look "+eq+" to "+pl.getName()+"'s "+id);} }catch(Throwable t){ equipBroken=true; getLogger().warning("Worn-look not supported: "+t); } }
         if(!want.equals(m.getItemModel())){ m.setItemModel(want); boolean ok=it.setItemMeta(m); getLogger().info("Applied skin "+want+" to "+pl.getName()+"'s "+id+" ok="+ok+" now="+(it.getItemMeta()==null?null:it.getItemMeta().getItemModel()));} 
       }
     }
