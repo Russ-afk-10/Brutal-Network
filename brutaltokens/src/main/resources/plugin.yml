@@ -1,0 +1,16 @@
+name: BrutalTokens
+version: 1.0.0
+main: net.brutal.tokens.BrutalTokens
+api-version: '1.21'
+author: Brutal Network
+description: Brutal Tokens - earn tokens and spend them in the /bt shop.
+commands:
+  brutaltokens:
+    description: Open the Brutal Tokens shop or manage tokens
+    aliases: [bt, tokens]
+    usage: /bt [balance|pay|top|give|take|set|reload]
+permissions:
+  brutaltokens.use:
+    default: true
+  brutaltokens.admin:
+    default: op

@@ -1,0 +1,97 @@
+# =====================================================================
+#  BRUTAL TOKENS - config
+#  Use SPACES, never TABs. After editing, type /bt reload (OP).
+#  Color codes: &c red, &6 gold, &e yellow, &a green, &b aqua, &d pink,
+#  &5 purple, &7 gray, &f white, &l bold.
+# =====================================================================
+
+# How players EARN tokens
+earn:
+  # Tokens for every X minutes online (set amount to 0 to turn off)
+  playtime-minutes: 30
+  playtime-amount: 1
+  # Tokens for killing another player (0 = off)
+  kill-amount: 1
+  # Same killer can't farm the same victim again for this many minutes
+  kill-cooldown-minutes: 10
+  # One-time welcome gift the first time someone joins
+  first-join-amount: 5
+
+messages:
+  prefix: "&8[&c&lBrutal&6&lTokens&8] &r"
+
+# The /bt shop menu
+shop:
+  title: "&c&lBrutal &6&lToken Shop"
+  rows: 4          # 1 to 6 rows (9 slots each). Bottom-right slot shows your balance.
+  # Each item:
+  #   slot     = where it sits (0 = top-left, 8 = top-right, 9 = 2nd row...)
+  #   icon     = Minecraft item name for the picture in the menu
+  #   name     = name shown in the menu
+  #   price    = cost in tokens
+  #   lore     = extra lines under the name
+  #   commands = run by the CONSOLE when bought. %player% = buyer's name.
+  items:
+    inferno_blade:
+      slot: 10
+      icon: netherite_sword
+      name: "&6&lInferno Blade"
+      price: 50
+      lore: ["&7Legendary relic. Sets enemies ablaze."]
+      commands: ["bi give inferno_blade %player%"]
+    molten_reaver:
+      slot: 11
+      icon: netherite_axe
+      name: "&c&lMolten Reaver"
+      price: 150
+      lore: ["&7Legendary axe. Sharpness 8, burns on hit."]
+      commands: ["bi give molten_reaver %player%"]
+    galaxy_blade:
+      slot: 12
+      icon: netherite_sword
+      name: "&d&lGalaxy Blade"
+      price: 200
+      lore: ["&7Mythic sword. Sends enemies floating."]
+      commands: ["bi give galaxy_blade %player%"]
+    galaxy_pickaxe:
+      slot: 13
+      icon: netherite_pickaxe
+      name: "&5&lGalaxy Pickaxe"
+      price: 200
+      lore: ["&7Mythic pick. Efficiency 8, Fortune 5, Haste."]
+      commands: ["bi give galaxy_pickaxe %player%"]
+    immortal_kit:
+      slot: 14
+      icon: diamond_chestplate
+      name: "&b&lImmortal Kit"
+      price: 75
+      lore: ["&7Protection 8 diamond gear + Sharpness 8 sword."]
+      commands: ["kit immortal %player%"]
+    money:
+      slot: 15
+      icon: gold_ingot
+      name: "&e&l$10,000"
+      price: 10
+      lore: ["&7Cash for the server economy."]
+      commands: ["eco give %player% 10000"]
+    golden_apples:
+      slot: 16
+      icon: enchanted_golden_apple
+      name: "&6&l5 God Apples"
+      price: 25
+      lore: ["&7Five enchanted golden apples."]
+      commands: ["give %player% enchanted_golden_apple 5"]
+    fly:
+      slot: 21
+      icon: feather
+      name: "&f&l/fly Forever"
+      price: 300
+      lore: ["&7Unlock the /fly command for good."]
+      commands: ["lp user %player% permission set essentials.fly true"]
+    immortal_rank:
+      slot: 23
+      icon: nether_star
+      name: "&6&l[IMMORTAL] Rank"
+      price: 500
+      lore: ["&7The IMMORTAL chat tag and perks.", "&7Forever."]
+      commands: ["lp user %player% parent add immortal"]
